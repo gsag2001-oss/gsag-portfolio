@@ -4,8 +4,10 @@ import {
   provideRouter,
   withComponentInputBinding,
   withInMemoryScrolling,
+  withNavigationErrorHandler,
   withViewTransitions,
 } from '@angular/router';
+import { recoverFromStaleBuild } from './core/chunk-recovery';
 import { routes } from './app.routes';
 import { onViewTransitionCreated } from './core/view-transitions';
 
@@ -15,6 +17,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       withComponentInputBinding(),
+      withNavigationErrorHandler(recoverFromStaleBuild),
       withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
       withViewTransitions({ skipInitialTransition: true, onViewTransitionCreated }),
     ),

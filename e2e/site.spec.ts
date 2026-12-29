@@ -82,6 +82,20 @@ test('plays the recorded Malayalam narration', async ({ page }) => {
   await expect(tour.locator('.tour__sentence.is-reading')).toContainText('ഇത് കല്ലടത്തൂർ');
 });
 
+test('still opens the album after a new deployment has replaced the scripts', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  // The open tab can no longer fetch any script; a full page load works again.
+  let reloaded = false;
+  page.on('request', (request) => (reloaded ||= request.isNavigationRequest()));
+  await page.route('**/*.js', (route) =>
+    reloaded ? route.continue() : route.fulfill({ status: 404, body: '' }),
+  );
+  await page.locator('footer a[href="/album"]').click();
+  await expect(page).toHaveURL(/\/album$/);
+  await expect(page.locator('main h1')).toHaveText('ആൽബം');
+});
+
 test('opens the command palette and changes theme', async ({ page }) => {
   await open(page);
   await page.keyboard.press('Control+k');
