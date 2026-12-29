@@ -41,10 +41,32 @@ import { absoluteUrl } from '../core/seo.service';
         </div>
         <p class="note">{{ t(ui.footerLine) }}</p>
         <!-- The site's maker, not a G-SAG contact. -->
-        <p class="credit">
-          {{ t(ui.createdBy) }} <strong>{{ t(ui.creatorName) }}</strong> ·
-          <a href="mailto:mohamedrahul56@gmail.com">mohamedrahul56&#64;gmail.com</a>
-        </p>
+        <div class="credit">
+          <img src="img/creator.webp" alt="" width="80" height="80" loading="lazy" />
+          <div>
+            <p class="credit__label">{{ t(ui.createdBy) }}</p>
+            <p class="credit__name">{{ t(ui.creatorName) }}</p>
+            <p>{{ t(ui.creatorRole) }}</p>
+            <ul role="list" [attr.aria-label]="t(ui.creatorName)">
+              <li>
+                <a href="https://mohamed-rahul-portfolio.vercel.app" rel="noopener" target="_blank"
+                  >Portfolio</a
+                >
+              </li>
+              <li>
+                <a href="https://linkedin.com/in/mohamed-rahul" rel="noopener" target="_blank"
+                  >LinkedIn</a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/mohamedrahul56" rel="noopener" target="_blank"
+                  >GitHub</a
+                >
+              </li>
+              <li><a href="mailto:mohamedrahul56@gmail.com">mohamedrahul56&#64;gmail.com</a></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </footer>
   `,
@@ -113,11 +135,36 @@ import { absoluteUrl } from '../core/seo.service';
     }
 
     .credit {
-      margin-top: 0.75rem;
-      padding-top: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
       border-top: 1px solid rgb(238 240 255 / 25%);
       font-size: var(--step--1);
       overflow-wrap: anywhere;
+
+      img {
+        flex: none;
+        width: 5rem;
+        height: 5rem;
+      }
+
+      ul {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 1rem;
+        columns: auto;
+      }
+    }
+
+    .credit__label {
+      opacity: 0.8;
+    }
+
+    .credit__name {
+      font-weight: 700;
+      font-size: var(--step-1);
     }
   `,
 })

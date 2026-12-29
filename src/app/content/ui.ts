@@ -155,6 +155,7 @@ export const UI = {
   toggleLang: tx('Switch language (മലയാളം / English)', 'ഭാഷ മാറ്റുക (English / മലയാളം)'),
   createdBy: tx('Created and maintained by', 'നിർമ്മാണവും പരിപാലനവും:'),
   creatorName: tx('Mohamed Rahul', 'മുഹമ്മദ് റാഹുൽ'),
+  creatorRole: tx('Software Engineer · Bangalore', 'സോഫ്റ്റ്‌വെയർ എഞ്ചിനീയർ · ബെംഗളൂരു'),
   footerLine: tx(
     'Built by the courtyard, for the courtyard.',
     'തിരുമുറ്റത്തിനായി, തിരുമുറ്റത്തുനിന്ന്.',
