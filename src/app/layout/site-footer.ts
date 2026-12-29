@@ -49,6 +49,7 @@ import { absoluteUrl } from '../core/seo.service';
                 >{{ t(ui.createdBy) }} <strong>{{ t(ui.creatorName) }}</strong></span
               >
               <a href="mailto:mohamedrahul56@gmail.com">mohamedrahul56&#64;gmail.com</a>
+              <span>{{ t(ui.referredBy) }}</span>
             </p>
             <ul role="list">
               <li>
