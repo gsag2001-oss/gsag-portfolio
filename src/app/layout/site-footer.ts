@@ -42,25 +42,40 @@ import { absoluteUrl } from '../core/seo.service';
         <p class="note">{{ t(ui.footerLine) }}</p>
         <!-- The site's maker, not a G-SAG contact. -->
         <div class="credit">
-          <img src="img/creator.webp" alt="" width="80" height="80" loading="lazy" />
-          <div>
+          <img src="img/mr-logo.svg" alt="" width="72" height="72" loading="lazy" />
+          <div class="credit__who">
             <p class="credit__label">{{ t(ui.createdBy) }}</p>
             <p class="credit__name">{{ t(ui.creatorName) }}</p>
-            <p>{{ t(ui.creatorRole) }}</p>
-            <ul role="list" [attr.aria-label]="t(ui.creatorName)">
-              <li>
-                <a href="https://mohamed-rahul-portfolio.vercel.app" rel="noopener" target="_blank"
-                  >Portfolio</a
-                >
-              </li>
-              <li>
-                <a href="https://linkedin.com/in/mohamed-rahul" rel="noopener" target="_blank"
-                  >LinkedIn</a
-                >
-              </li>
-              <li><a href="mailto:mohamedrahul56@gmail.com">mohamedrahul56&#64;gmail.com</a></li>
-            </ul>
+            <p class="credit__role">{{ t(ui.creatorRole) }}</p>
           </div>
+          <ul class="credit__links" role="list">
+            <li>
+              <a href="https://mohamed-rahul-portfolio.vercel.app" rel="noopener" target="_blank">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18"
+                  />
+                </svg>
+                Portfolio
+              </a>
+            </li>
+            <li>
+              <a href="https://linkedin.com/in/mohamed-rahul" rel="noopener" target="_blank">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 10v9M5 5.500v.1M11 19v-9M11 14c0-5 8-5 8 0v5" />
+                </svg>
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href="mailto:mohamedrahul56@gmail.com">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 6h18v12H3ZM3.500 6.500 12 13l8.500-6.500" />
+                </svg>
+                mohamedrahul56&#64;gmail.com
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
     </footer>
@@ -130,36 +145,84 @@ import { absoluteUrl } from '../core/seo.service';
     }
 
     .credit {
-      display: flex;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
       align-items: center;
-      gap: 1rem;
-      margin-top: 1.25rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid rgb(238 240 255 / 25%);
+      gap: 1rem 1.1rem;
+      max-width: 36rem;
+      margin-top: 1.5rem;
+      padding: 1.25rem;
+      border: 1px solid rgb(255 214 120 / 30%);
+      border-radius: var(--radius-l);
+      background: linear-gradient(135deg, rgb(255 255 255 / 9%), rgb(255 255 255 / 3%));
       font-size: var(--step--1);
-      overflow-wrap: anywhere;
 
       img {
-        flex: none;
-        width: 5rem;
-        height: 5rem;
-      }
-
-      ul {
-        display: flex;
-        flex-wrap: wrap;
-        column-gap: 1rem;
-        columns: auto;
+        width: 4.5rem;
+        height: 4.5rem;
       }
     }
 
     .credit__label {
-      opacity: 0.8;
+      color: #ffd778;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     .credit__name {
+      font-family: var(--font-display);
+      font-size: var(--step-2);
       font-weight: 700;
-      font-size: var(--step-1);
+      line-height: 1.3;
+    }
+
+    .credit__role {
+      opacity: 0.82;
+    }
+
+    .credit ul.credit__links {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      columns: auto;
+      padding-top: 1rem;
+      border-top: 1px solid rgb(238 240 255 / 18%);
+
+      a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-height: 2.75rem;
+        padding: 0 0.95rem;
+        border: 1px solid rgb(238 240 255 / 30%);
+        border-radius: 999px;
+        font-weight: 550;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+        transition:
+          background-color var(--dur-fast) var(--ease-out),
+          border-color var(--dur-fast) var(--ease-out);
+
+        &:hover,
+        &:focus-visible {
+          border-color: #ffd778;
+          background: rgb(255 215 120 / 12%);
+        }
+      }
+
+      svg {
+        flex: none;
+        width: 1.1rem;
+        height: 1.1rem;
+        fill: none;
+        stroke: #ffd778;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
     }
   `,
 })
