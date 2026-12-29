@@ -42,11 +42,17 @@ import { absoluteUrl } from '../core/seo.service';
         <p class="note">{{ t(ui.footerLine) }}</p>
         <!-- The site's maker, not a G-SAG contact. -->
         <div class="credit">
-          <img src="img/mr-logo.svg" alt="" width="72" height="72" loading="lazy" />
-          <div class="credit__who">
-            <p class="credit__label">{{ t(ui.createdBy) }}</p>
-            <p class="credit__name">{{ t(ui.creatorName) }}</p>
-            <p class="credit__role">{{ t(ui.creatorRole) }}</p>
+          <p class="credit__band">{{ t(ui.createdBy) }}</p>
+          <div class="credit__body">
+            <img src="img/mr-logo.svg" alt="" width="80" height="80" loading="lazy" />
+            <dl>
+              <dt>{{ t(ui.name) }}</dt>
+              <dd class="credit__name">{{ t(ui.creatorName) }}</dd>
+              <dt>{{ t(ui.role) }}</dt>
+              <dd>{{ t(ui.creatorRole) }}</dd>
+              <dt>{{ t(ui.creatorPlaceLabel) }}</dt>
+              <dd>{{ t(ui.creatorPlace) }}</dd>
+            </dl>
           </div>
           <ul class="credit__links" role="list">
             <li>
@@ -144,52 +150,99 @@ import { absoluteUrl } from '../core/seo.service';
       font-size: var(--step--1);
     }
 
+    // A school identity card, on the same cream paper as the attendance register.
     .credit {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      align-items: center;
-      gap: 1rem 1.1rem;
-      max-width: 36rem;
-      margin-top: 1.5rem;
-      padding: 1.25rem;
-      border: 1px solid rgb(255 214 120 / 30%);
+      position: relative;
+      max-width: 27rem;
+      margin-top: 2.25rem;
       border-radius: var(--radius-l);
-      background: linear-gradient(135deg, rgb(255 255 255 / 9%), rgb(255 255 255 / 3%));
+      background: #fdfaf0;
+      color: #262a3b;
+      box-shadow: 0 18px 34px -18px rgb(0 0 0 / 70%);
       font-size: var(--step--1);
+      rotate: -0.6deg;
 
-      img {
-        width: 4.5rem;
-        height: 4.5rem;
+      // Brass drawing pin, as on the photo wall.
+      &::before {
+        content: '';
+        position: absolute;
+        top: -0.45rem;
+        left: 50%;
+        width: 0.95rem;
+        height: 0.95rem;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #ffe9a8, #b47e12 70%);
+        box-shadow: 0 2px 3px rgb(0 0 0 / 40%);
+        translate: -50% 0;
       }
     }
 
-    .credit__label {
-      color: #ffd778;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .credit__band {
+      padding: 0.8rem 1.1rem 0.6rem;
+      border-bottom: 3px solid #b4492a;
+      border-radius: var(--radius-l) var(--radius-l) 0 0;
+      background: #1f3fbf;
+      color: #fff;
+      font-weight: 650;
+      text-align: center;
+    }
+
+    .credit__body {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.1rem;
+
+      // The monogram sits where the ID photo would.
+      img {
+        flex: none;
+        width: 5rem;
+        height: 5rem;
+      }
+
+      dl {
+        flex: 1;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: end;
+        column-gap: 0.75rem;
+        margin: 0;
+      }
+
+      dt,
+      dd {
+        min-height: 2rem;
+        margin: 0;
+        padding-block: 0.25rem;
+        border-bottom: 1px solid rgb(40 70 160 / 22%);
+        align-self: stretch;
+      }
+
+      dt {
+        color: #5d5646;
+        font-size: 0.75rem;
+        line-height: 2;
+      }
+
+      dd {
+        font-family: var(--font-hand);
+        overflow-wrap: anywhere;
+      }
     }
 
     .credit__name {
-      font-family: var(--font-display);
-      font-size: var(--step-2);
+      color: #1f3fbf;
+      font-size: var(--step-1);
       font-weight: 700;
-      line-height: 1.3;
-    }
-
-    .credit__role {
-      opacity: 0.82;
     }
 
     .credit ul.credit__links {
-      grid-column: 1 / -1;
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 0.5rem;
       columns: auto;
-      padding-top: 1rem;
-      border-top: 1px solid rgb(238 240 255 / 18%);
+      padding: 0 1.1rem 1.1rem;
 
       a {
         display: inline-flex;
@@ -197,9 +250,10 @@ import { absoluteUrl } from '../core/seo.service';
         gap: 0.45rem;
         min-height: 2.75rem;
         padding: 0 0.95rem;
-        border: 1px solid rgb(238 240 255 / 30%);
+        border: 1px solid #c4b89b;
         border-radius: 999px;
-        font-weight: 550;
+        color: #1f3fbf;
+        font-weight: 600;
         text-decoration: none;
         overflow-wrap: anywhere;
         transition:
@@ -208,8 +262,8 @@ import { absoluteUrl } from '../core/seo.service';
 
         &:hover,
         &:focus-visible {
-          border-color: #ffd778;
-          background: rgb(255 215 120 / 12%);
+          border-color: #1f3fbf;
+          background: #e5eafc;
         }
       }
 
@@ -218,10 +272,21 @@ import { absoluteUrl } from '../core/seo.service';
         width: 1.1rem;
         height: 1.1rem;
         fill: none;
-        stroke: #ffd778;
+        stroke: currentcolor;
         stroke-width: 1.8;
         stroke-linecap: round;
         stroke-linejoin: round;
+      }
+    }
+
+    @include motion-ok {
+      .credit {
+        transition: rotate var(--dur-base) var(--ease-out);
+
+        &:hover,
+        &:focus-within {
+          rotate: 0deg;
+        }
       }
     }
   `,
