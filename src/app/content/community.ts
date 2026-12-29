@@ -123,6 +123,7 @@ export const ROLL: readonly Person[] = [
     name: tx('Satheesan Padinjareppattu', 'സതീശൻ പടിഞ്ഞാറെപ്പാട്ട്'),
     role: tx('Founding family · first member', 'സ്ഥാപക കുടുംബാംഗം · ആദ്യ അംഗം'),
   },
+  { name: tx('Kabeer Moosa Kumbidi', 'കബീർ മൂസ കുമ്പിടി'), role: tx('Well-wisher', 'ആശംസകൾ') },
   { name: tx('C. P. Mohanan Master', 'സി പി മോഹനൻ മാസ്റ്റർ'), role: tx('Well-wisher', 'ആശംസകൾ') },
   { name: tx('Shafi Thangal', 'ഷാഫി തങ്ങൾ'), role: tx('Well-wisher', 'ആശംസകൾ') },
   { name: tx('Krishnankutty', 'കൃഷ്ണൻകുട്ടി'), role: tx('Well-wisher', 'ആശംസകൾ') },
