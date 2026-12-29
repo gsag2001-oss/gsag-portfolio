@@ -40,6 +40,11 @@ import { absoluteUrl } from '../core/seo.service';
           </div>
         </div>
         <p class="note">{{ t(ui.footerLine) }}</p>
+        <!-- The site's maker, not a G-SAG contact. -->
+        <p class="credit">
+          {{ t(ui.createdBy) }} <strong>{{ t(ui.creatorName) }}</strong> ·
+          <a href="mailto:mohamedrahul56@gmail.com">mohamedrahul56&#64;gmail.com</a>
+        </p>
       </div>
     </footer>
   `,
@@ -105,6 +110,14 @@ import { absoluteUrl } from '../core/seo.service';
       margin-top: 2rem;
       opacity: 0.8;
       font-size: var(--step--1);
+    }
+
+    .credit {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgb(238 240 255 / 25%);
+      font-size: var(--step--1);
+      overflow-wrap: anywhere;
     }
   `,
 })

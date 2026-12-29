@@ -153,6 +153,8 @@ export const UI = {
   startTour: tx('Start the guided tour', 'ഗൈഡഡ് ടൂർ തുടങ്ങുക'),
   toggleTheme: tx('Switch daylight / chalkboard', 'പകൽ / ബ്ലാക്ക്ബോർഡ് മാറ്റുക'),
   toggleLang: tx('Switch language (മലയാളം / English)', 'ഭാഷ മാറ്റുക (English / മലയാളം)'),
+  createdBy: tx('Created and maintained by', 'നിർമ്മാണവും പരിപാലനവും:'),
+  creatorName: tx('Mohamed Rahul', 'മുഹമ്മദ് റാഹുൽ'),
   footerLine: tx(
     'Built by the courtyard, for the courtyard.',
     'തിരുമുറ്റത്തിനായി, തിരുമുറ്റത്തുനിന്ന്.',
