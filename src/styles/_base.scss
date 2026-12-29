@@ -147,3 +147,27 @@ select {
     animation: none !important;
   }
 }
+
+// Fingers need bigger targets than a mouse pointer.
+@media (pointer: coarse) {
+  :root .pill--sm {
+    min-height: 2.75rem;
+  }
+
+  .text-link,
+  footer.footer li a {
+    display: inline-block;
+    padding-block: 0.55rem;
+  }
+
+  input[type='range'] {
+    min-height: 2.75rem;
+  }
+}
+
+// Room for the bottom navigation bar on phones and tablets.
+@include down($bp-md) {
+  body {
+    padding-bottom: calc(4.25rem + env(safe-area-inset-bottom));
+  }
+}

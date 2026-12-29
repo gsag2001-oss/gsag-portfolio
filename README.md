@@ -48,6 +48,14 @@ translation fails the build.
 | `school.ts`    | School facts and **contact details**            |
 | `ui.ts`        | Buttons, labels and messages                    |
 
+Malayalam narration is recorded in `public/audio/ml/`. After editing that text in `sections.ts`, run
+`TTS_MODEL_DIR=<voice folder> npm run narration` (see `scripts/generate-narration.mjs`); a unit test fails
+until you do. English uses the browser's own voice. The clips come from the open Piper voice
+`ml_IN-meera-medium`; check its dataset's licence before relying on it.
+
+`public/logo.svg` is a redraw of the G-SAG emblem from a photo of the banner. Replace it with the original
+artwork when you have it, then copy it to `favicon.svg` and run `npm run images` and `npm run form`.
+
 `npm run form` rebuilds the membership form PDF; `npm run images` rebuilds the social card and icons.
 
 ## Before going public

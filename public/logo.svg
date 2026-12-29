@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <title>G-SAG</title>
+  <circle cx="100" cy="100" r="99" fill="#e3b53c"/>
+  <circle cx="100" cy="100" r="93" fill="#f7dc84"/>
+  <circle cx="100" cy="100" r="70" fill="#c99a24"/>
+  <circle cx="100" cy="100" r="66" fill="#14276e"/>
+  <defs>
+    <path id="top" d="M22 100a78 78 0 0 1 156 0"/>
+    <path id="bottom" d="M13 100a87 87 0 0 0 174 0"/>
+  </defs>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#14276e" text-anchor="middle">
+    <text font-size="12.500"><textPath href="#top" startOffset="50%" textLength="212" lengthAdjust="spacingAndGlyphs">GOKHALE SCHOOL ALUMNI GROUP</textPath></text>
+    <text font-size="12.500" letter-spacing="2"><textPath href="#bottom" startOffset="50%">KALLADATHUR</textPath></text>
+  </g>
+  <!-- The large G, the group's initial -->
+  <path d="M126 63A41 41 0 1 0 137 103H104" fill="none" stroke="#f0c04a" stroke-width="14"/>
+  <text x="101" y="107" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="35" fill="#fff" stroke="#14276e" stroke-width="5" paint-order="stroke" text-anchor="middle">SAG</text>
+  <!-- Five friends with raised arms -->
+  <g transform="translate(0 9)">
+  <g id="friend" fill="#f7dc84" stroke="#f7dc84" stroke-width="3" stroke-linecap="round">
+    <circle cx="100" cy="135" r="4" stroke="none"/>
+    <path d="M93 134l7 10 7-10M100 143v9" fill="none"/>
+  </g>
+  <use href="#friend" transform="translate(-18 -2)"/>
+  <use href="#friend" transform="translate(18 -2)"/>
+  <use href="#friend" transform="translate(-35 -9)"/>
+  <use href="#friend" transform="translate(35 -9)"/>
+  </g>
+</svg>

@@ -4,6 +4,7 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { UI } from './content/ui';
 import { I18nService } from './core/i18n.service';
+import { BottomNav } from './layout/bottom-nav';
 import { CommandPalette } from './layout/command-palette';
 import { CommandPaletteService } from './layout/command-palette.service';
 import { PointerGlow } from './layout/pointer-glow';
@@ -18,6 +19,7 @@ import { ToastHost } from './layout/toast-host';
     RouterOutlet,
     SiteHeader,
     SiteFooter,
+    BottomNav,
     CommandPalette,
     RouteProgress,
     ToastHost,
@@ -32,6 +34,7 @@ import { ToastHost } from './layout/toast-host';
       <router-outlet />
     </main>
     <app-site-footer />
+    <app-bottom-nav />
     @defer (on idle; when palette.isOpen()) {
       <app-command-palette />
     }

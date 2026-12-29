@@ -8,6 +8,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const font = readFileSync(
   join(root, 'node_modules/@fontsource/chilanka/files/chilanka-malayalam-400-normal.woff2'),
 ).toString('base64');
+const logo = readFileSync(join(root, 'public/logo.svg')).toString('base64');
 const anek = (subset) =>
   readFileSync(
     join(
@@ -42,7 +43,8 @@ const html = `<!doctype html><html lang="ml"><head><meta charset="utf-8"><style>
 @font-face{font-family:Hand;src:url(data:font/woff2;base64,${font})}
 *{box-sizing:border-box}
 body{font-family:Anek,sans-serif;color:#1e2233;margin:0;height:266mm;display:flex;flex-direction:column}
-header{text-align:center;border-bottom:4px solid #1f3fbf;padding-bottom:14px}
+.logo{position:absolute;left:0;top:0;width:25mm;height:25mm}
+header{position:relative;text-align:center;border-bottom:4px solid #1f3fbf;padding-bottom:14px}
 h1{margin:0;font-size:30px;line-height:1.3}h2{margin:2px 0;font-size:15px;font-weight:500;line-height:1.5}
 .tag{display:inline-block;margin-top:10px;padding:3px 18px;border:2px solid #a33d20;border-radius:30px;color:#a33d20;font-weight:700;font-size:14px}
 .fields{margin-top:10px}
@@ -60,7 +62,7 @@ h1{margin:0;font-size:30px;line-height:1.3}h2{margin:2px 0;font-size:15px;font-w
 .office .cells{display:grid;grid-template-columns:repeat(3,1fr);column-gap:7mm}
 footer{margin-top:5mm;text-align:center;font-family:Hand;font-size:14px}
 </style></head><body>
-<header><h1>ജി - സാഗ് · G-SAG</h1>
+<header><img class="logo" src="data:image/svg+xml;base64,${logo}" alt="G-SAG"><h1>ജി - സാഗ് · G-SAG</h1>
 <h2>ഗോഖലെ സ്കൂൾ അലുമിനി ഗ്രൂപ്പ് · Gokhale School Alumni Group</h2>
 <h2>ഗോഖലെ ഗവ: ഹയർ സെക്കന്ററി സ്കൂൾ, കല്ലടത്തൂർ, പാലക്കാട്</h2>
 <span class="tag">അംഗത്വ അപേക്ഷ · Membership application</span></header>

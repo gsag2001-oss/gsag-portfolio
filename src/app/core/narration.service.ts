@@ -8,6 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { NARRATION_CLIPS } from '../content/narration-audio';
 import { I18nService } from './i18n.service';
 import { Pace, pauseAfter, rankVoices, rateFor, splitSentences, toSpoken } from './speech';
 
@@ -31,13 +32,26 @@ export const SPEECH_ENGINE = new InjectionToken<SpeechEngine | null>('SPEECH_ENG
   },
 });
 
+/** The one audio element that plays recorded clips, or null on the server. */
+export const CLIP_PLAYER = new InjectionToken<HTMLAudioElement | null>('CLIP_PLAYER', {
+  providedIn: 'root',
+  factory: () => {
+    const win = inject(DOCUMENT).defaultView;
+    if (!isPlatformBrowser(inject(PLATFORM_ID)) || !win || typeof win.Audio !== 'function') {
+      return null;
+    }
+    return new win.Audio();
+  },
+});
+
 const VOICE_KEY = 'gsag-voice';
 const PACE_KEY = 'gsag-pace';
 
 /**
- * Optional voice narration on the browser's built-in speech synthesis
- * (Web Speech API). Nothing is sent anywhere by this site; when the API is
- * unavailable, `supported` is false and the controls are not shown.
+ * Optional voice narration. Malayalam plays clips recorded in advance, because
+ * many devices have no Malayalam voice; English, and any sentence without a
+ * clip, uses the browser's speech synthesis (Web Speech API). Nothing is sent
+ * anywhere by this site; when neither works, the controls are not shown.
  *
  * To sound natural it reads one sentence at a time with a short pause after
  * each, rewrites technical terms so they are pronounced correctly, reads the
@@ -49,9 +63,10 @@ const PACE_KEY = 'gsag-pace';
 @Injectable({ providedIn: 'root' })
 export class NarrationService {
   private readonly engine = inject(SPEECH_ENGINE);
+  private readonly player = inject(CLIP_PLAYER);
   private readonly storage = inject(DOCUMENT).defaultView?.localStorage;
 
-  readonly supported = this.engine !== null;
+  readonly supported = this.engine !== null || this.player !== null;
   readonly state = signal<NarrationState>('idle');
   /** Index of the sentence being read, or -1. */
   readonly sentence = signal(-1);
@@ -60,8 +75,12 @@ export class NarrationService {
   private readonly installed = signal<readonly SpeechSynthesisVoice[]>([]);
   /** Installed voices for the current language, clearest first. */
   readonly voices = computed(() => rankVoices(this.installed(), this.i18n.lang()));
-  /** English falls back to the browser default; Malayalam needs a real voice. */
-  readonly canSpeak = computed(() => this.i18n.lang() === 'en' || this.voices().length > 0);
+  /** Malayalam is recorded; English falls back to the browser's default voice. */
+  readonly canSpeak = computed(() =>
+    this.i18n.lang() === 'ml'
+      ? this.player !== null || this.voices().length > 0
+      : this.engine !== null,
+  );
   /** The visitor's chosen voice (its voiceURI), or null for the best available. */
   readonly voiceId = signal<string | null>(this.read(VOICE_KEY));
   readonly pace = signal<Pace>(this.readPace());
@@ -86,7 +105,7 @@ export class NarrationService {
 
   /** Reads `text` aloud from the start, replacing anything currently being read. */
   play(text: string): void {
-    if (!this.engine) return;
+    if (!this.supported) return;
     this.interrupt();
     this.sentences = splitSentences(text);
     this.index = 0;
@@ -109,7 +128,7 @@ export class NarrationService {
   }
 
   stop(): void {
-    if (!this.engine) return;
+    if (!this.supported) return;
     this.interrupt();
     this.finish();
   }
@@ -134,11 +153,24 @@ export class NarrationService {
   }
 
   private speakCurrent(): void {
-    const engine = this.engine;
     const text = this.sentences[this.index];
-    if (!engine || text === undefined) return this.finish();
+    if (text === undefined) return this.finish();
 
     const run = this.run;
+    const next = () => {
+      if (run !== this.run) return;
+      this.index++;
+      if (this.index >= this.sentences.length) return this.finish();
+      this.timer = setTimeout(() => {
+        if (run === this.run) this.speakCurrent();
+      }, pauseAfter(text));
+    };
+
+    const clip = this.i18n.lang() === 'ml' ? NARRATION_CLIPS.get(text) : undefined;
+    if (clip && this.player) return this.playClip(this.player, clip, next, run);
+
+    const engine = this.engine;
+    if (!engine) return this.finish();
     const utterance = engine.utter(this.i18n.lang() === 'en' ? toSpoken(text) : text);
     const voice = this.voice();
     if (voice) utterance.voice = voice;
@@ -147,14 +179,7 @@ export class NarrationService {
     utterance.rate = rateFor(this.pace()) * (this.index === 0 ? 0.95 : 1);
     utterance.pitch = 1;
     utterance.volume = 1;
-    utterance.onend = () => {
-      if (run !== this.run) return;
-      this.index++;
-      if (this.index >= this.sentences.length) return this.finish();
-      this.timer = setTimeout(() => {
-        if (run === this.run) this.speakCurrent();
-      }, pauseAfter(text));
-    };
+    utterance.onend = next;
     utterance.onerror = (event) => {
       // "interrupted" and "canceled" come from our own cancel() calls.
       if (run !== this.run || event.error === 'interrupted' || event.error === 'canceled') return;
@@ -166,10 +191,24 @@ export class NarrationService {
     engine.synth.speak(utterance);
   }
 
+  private playClip(player: HTMLAudioElement, clip: string, next: () => void, run: number): void {
+    const fail = () => {
+      if (run === this.run) this.finish();
+    };
+    player.src = `audio/ml/${clip}`;
+    // The clips are recorded at the natural pace; the choice scales around it.
+    player.defaultPlaybackRate = player.playbackRate = rateFor(this.pace()) / rateFor('natural');
+    player.onended = next;
+    player.onerror = fail;
+    this.sentence.set(this.index);
+    void player.play()?.catch(fail);
+  }
+
   private interrupt(): void {
     this.run++;
     clearTimeout(this.timer);
     this.engine?.synth.cancel();
+    this.player?.pause();
   }
 
   private finish(): void {

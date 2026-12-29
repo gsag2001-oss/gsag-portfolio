@@ -17,6 +17,7 @@ import { absoluteUrl } from '../core/seo.service';
         <blockquote>{{ t(ui.footerQuote) }}</blockquote>
         <div class="cols">
           <div>
+            <img class="logo" src="logo.svg" alt="" width="96" height="96" loading="lazy" />
             <p class="brand">{{ school.brand }} · {{ t(school.groupName) }}</p>
             <p>{{ t(school.name) }}</p>
             <p>{{ t(school.place) }}</p>
@@ -50,6 +51,8 @@ import { absoluteUrl } from '../core/seo.service';
       margin-top: var(--space-section);
       padding-block: 3rem 2rem;
       background: #14276e;
+      // Meets the bottom navigation bar without a strip of page showing.
+      margin-bottom: -1px;
       color: #eef0ff;
       border-top: 0.6rem solid #fbf8f1;
     }
@@ -69,6 +72,10 @@ import { absoluteUrl } from '../core/seo.service';
       @include up($bp-md) {
         grid-template-columns: 2fr 1fr 1fr;
       }
+    }
+
+    .logo {
+      margin-bottom: 0.75rem;
     }
 
     .brand {

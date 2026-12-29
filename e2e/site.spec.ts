@@ -71,6 +71,17 @@ test('takes the guided tour with the keyboard', async ({ page }) => {
   await expect(tour).toHaveCount(0);
 });
 
+test('plays the recorded Malayalam narration', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.hero .cta button').first().click();
+  const tour = page.getByRole('complementary');
+  const clip = page.waitForResponse((response) => /audio\/ml\/\w+\.mp3$/.test(response.url()));
+  await tour.getByRole('button', { name: 'വായിച്ചു കേൾക്കൂ' }).click();
+  expect((await clip).ok()).toBeTruthy();
+  // The highlight moves on only when a clip has actually played through.
+  await expect(tour.locator('.tour__sentence.is-reading')).toContainText('ഇത് കല്ലടത്തൂർ');
+});
+
 test('opens the command palette and changes theme', async ({ page }) => {
   await open(page);
   await page.keyboard.press('Control+k');

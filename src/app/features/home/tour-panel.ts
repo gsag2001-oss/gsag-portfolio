@@ -68,7 +68,7 @@ import { TourService } from '../../core/tour.service';
         </div>
 
         <h2 #title id="tour-title" class="tour__title" tabindex="-1">{{ t(stop.title) }}</h2>
-        <p class="tour__text" aria-live="polite">
+        <p #text class="tour__text" aria-live="polite">
           @for (sentence of sentences(); track $index) {
             <span
               class="tour__sentence"
@@ -185,6 +185,7 @@ export class TourPanel {
   );
   private readonly document = inject(DOCUMENT);
   private readonly title = viewChild<ElementRef<HTMLElement>>('title');
+  private readonly text = viewChild<ElementRef<HTMLElement>>('text');
 
   private highlighted: HTMLElement | null = null;
   private returnFocus: HTMLElement | null = null;
@@ -207,6 +208,14 @@ export class TourPanel {
         '(prefers-reduced-motion: reduce)',
       ).matches;
       section.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+
+    // On a phone the text box is short: keep the sentence being read inside it.
+    afterRenderEffect(() => {
+      if (this.narration.sentence() < 0) return;
+      const box = this.text()?.nativeElement;
+      const reading = box?.querySelector<HTMLElement>('.is-reading');
+      if (box && reading) box.scrollTop = reading.offsetTop - box.offsetTop;
     });
 
     // Focus the panel when it opens; restore focus when it closes.

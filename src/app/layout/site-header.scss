@@ -37,7 +37,7 @@
 .brand__name {
   white-space: nowrap;
 
-  @include down(384px) {
+  @include down(340px) {
     display: none;
   }
 }

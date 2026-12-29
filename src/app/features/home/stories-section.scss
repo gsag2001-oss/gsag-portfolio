@@ -104,3 +104,26 @@
     translate: 0 12px;
   }
 }
+
+// Phones: stories are swiped sideways instead of stacked into a long scroll.
+@include down($bp-sm) {
+  .grid {
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    grid-template-columns: none;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0.25rem var(--gutter) 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+  }
+
+  .card {
+    scroll-snap-align: start;
+  }
+
+  .card__actions .pill {
+    min-width: 2.75rem;
+  }
+}

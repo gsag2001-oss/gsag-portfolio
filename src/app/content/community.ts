@@ -31,7 +31,7 @@ export const CIRCLE: readonly CircleNode[] = [
       'They lead the arts work that runs alongside study.',
       'പഠനത്തോടൊപ്പമുള്ള കലാപ്രവർത്തനങ്ങൾക്ക് നേതൃത്വം നൽകുന്നവർ.',
     ),
-    x: 50,
+    x: 82,
     y: 10,
     links: ['students'],
     story: 'kalolsavam',
