@@ -58,11 +58,6 @@ import { absoluteUrl } from '../core/seo.service';
                   >LinkedIn</a
                 >
               </li>
-              <li>
-                <a href="https://github.com/mohamedrahul56" rel="noopener" target="_blank"
-                  >GitHub</a
-                >
-              </li>
               <li><a href="mailto:mohamedrahul56@gmail.com">mohamedrahul56&#64;gmail.com</a></li>
             </ul>
           </div>
