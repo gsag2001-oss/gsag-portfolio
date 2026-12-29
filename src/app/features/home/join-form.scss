@@ -1,0 +1,118 @@
+@use 'mixins' as *;
+
+form,
+.done {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--paper-raised);
+  box-shadow: var(--shadow-md);
+}
+
+form {
+  display: grid;
+  gap: 1.1rem;
+
+  @include up($bp-sm) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.summary,
+.field--wide,
+form .actions {
+  grid-column: 1 / -1;
+}
+
+.summary {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-m);
+  color: var(--danger);
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+
+  label {
+    font-weight: 600;
+    font-size: var(--step--1);
+  }
+
+  input,
+  textarea {
+    min-width: 0;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-s);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+
+    &[aria-invalid='true'] {
+      border-color: var(--danger);
+    }
+  }
+}
+
+.error {
+  color: var(--danger);
+  font-size: var(--step--1);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.done {
+  display: grid;
+  justify-items: start;
+  gap: 0.8rem;
+
+  pre {
+    width: 100%;
+    padding: 1rem;
+    border-radius: var(--radius-m);
+    background: var(--paper);
+    font: inherit;
+    font-size: var(--step--1);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  svg {
+    fill: none;
+    stroke: var(--leaf);
+    stroke-width: 3;
+  }
+}
+
+@include motion-ok {
+  .done path {
+    stroke-dasharray: 1;
+    animation: draw 600ms var(--ease-out) both;
+  }
+
+  .summary {
+    animation: shake 360ms ease-in-out;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes shake {
+  25% {
+    translate: -6px 0;
+  }
+  75% {
+    translate: 6px 0;
+  }
+}

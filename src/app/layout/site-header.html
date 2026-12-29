@@ -1,0 +1,89 @@
+<header class="header">
+  <div class="header__inner">
+    <a class="brand" routerLink="/" [attr.aria-label]="school.brand + ' — ' + t(ui.home)">
+      <img class="brand__mark" src="favicon.svg" alt="" width="36" height="36" />
+      <span class="brand__name" aria-hidden="true">{{ school.brand }}</span>
+    </a>
+
+    <nav class="nav" [attr.aria-label]="t(ui.primaryNav)">
+      <ul role="list">
+        @for (item of nav; track item.id) {
+          <li>
+            <a
+              class="nav__link"
+              routerLink="/"
+              [fragment]="item.id"
+              [class.is-active]="active() === item.id"
+              [attr.aria-current]="active() === item.id ? 'location' : null"
+              >{{ t(item.nav) }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <button
+        type="button"
+        class="pill pill--sm lang"
+        [attr.lang]="i18n.lang() === 'en' ? 'ml' : 'en'"
+        (click)="i18n.toggle()"
+      >
+        {{ t(ui.switchLang) }}
+      </button>
+      <button type="button" class="pill pill--sm tour-btn" (click)="tour.start()">
+        <span aria-hidden="true">▶</span> {{ t(ui.tour) }}
+      </button>
+      <button
+        type="button"
+        class="icon-btn palette-btn"
+        aria-haspopup="dialog"
+        [attr.aria-label]="t(ui.palette)"
+        (click)="palette.open()"
+      >
+        <kbd aria-hidden="true">⌘K</kbd>
+      </button>
+      <button
+        type="button"
+        class="icon-btn"
+        [attr.aria-label]="theme.theme() === 'dark' ? t(ui.toLight) : t(ui.toDark)"
+        (click)="toggleTheme($event)"
+      >
+        <span class="icon-moon" aria-hidden="true">☾</span>
+        <span class="icon-sun" aria-hidden="true">☀</span>
+      </button>
+      <!-- Native popover: works before (or without) JavaScript. -->
+      <button
+        type="button"
+        class="icon-btn menu-btn"
+        popovertarget="mobile-menu"
+        [attr.aria-label]="t(ui.menu)"
+      >
+        <span aria-hidden="true">☰</span>
+      </button>
+    </div>
+    <span class="progress" aria-hidden="true"></span>
+  </div>
+</header>
+
+<div #menu id="mobile-menu" class="menu" popover (toggle)="onMenuToggle($event)">
+  <nav [attr.aria-label]="t(ui.menu)">
+    <ul role="list" class="menu__list">
+      @for (item of nav; track item.id; let i = $index) {
+        <li [style.--i]="i">
+          <a class="menu__link" routerLink="/" [fragment]="item.id" (click)="closeMenu()">
+            {{ t(item.nav) }} <span aria-hidden="true">→</span>
+          </a>
+        </li>
+      }
+    </ul>
+    <div class="menu__footer">
+      <a class="pill pill--solid" routerLink="/" fragment="join" (click)="closeMenu()">
+        {{ t(ui.join) }}
+      </a>
+      <button type="button" class="pill" (click)="closeMenu(); tour.start()">
+        ▶ {{ t(ui.tour) }}
+      </button>
+    </div>
+  </nav>
+</div>

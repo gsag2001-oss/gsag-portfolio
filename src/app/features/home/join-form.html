@@ -1,0 +1,66 @@
+@if (message(); as text) {
+  <div class="done" role="status">
+    <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true">
+      <circle cx="24" cy="24" r="22" />
+      <path d="M14 25l7 7 14-15" pathLength="1" />
+    </svg>
+    <h3>{{ t(ui.ready) }}</h3>
+    <p>{{ t(ui.readyNote) }}</p>
+    <pre>{{ text }}</pre>
+    <div class="actions">
+      <a class="pill pill--solid" [href]="whatsappHref()" target="_blank" rel="noopener noreferrer">
+        {{ t(ui.whatsapp) }}
+      </a>
+      @if (emailHref(); as href) {
+        <a class="pill" [href]="href">{{ t(ui.email) }}</a>
+      }
+      <button type="button" class="pill" (click)="copy()">{{ t(ui.copy) }}</button>
+      <button type="button" class="pill" (click)="reset()">{{ t(ui.again) }}</button>
+    </div>
+  </div>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    @if (submitted() && invalid().length) {
+      <p class="summary" role="alert">
+        {{ t(ui.fErrors) }}
+        @for (f of invalid(); track f; let last = $last) {
+          {{ t(labels[f]) }}{{ last ? '' : ', ' }}
+        }
+      </p>
+    }
+    @for (field of fields; track field) {
+      <div class="field" [class.field--wide]="field === 'memory'">
+        <label [for]="'join-' + field">{{ t(labels[field]) }}</label>
+        @if (field === 'memory') {
+          <textarea
+            rows="4"
+            maxlength="600"
+            [id]="'join-' + field"
+            [formControlName]="field"
+            [attr.aria-invalid]="showError(field)"
+            [attr.aria-describedby]="showError(field) ? 'join-' + field + '-error' : null"
+          ></textarea>
+        } @else {
+          <input
+            type="text"
+            [id]="'join-' + field"
+            [formControlName]="field"
+            [attr.inputmode]="field === 'batch' ? 'numeric' : field === 'phone' ? 'tel' : null"
+            [attr.autocomplete]="field === 'name' ? 'name' : field === 'phone' ? 'tel' : 'off'"
+            [attr.aria-invalid]="showError(field)"
+            [attr.aria-describedby]="showError(field) ? 'join-' + field + '-error' : null"
+          />
+        }
+        @if (showError(field)) {
+          <p class="error" [id]="'join-' + field + '-error'">{{ t(errors[field]) }}</p>
+        }
+      </div>
+    }
+    <div class="actions">
+      <button type="submit" class="pill pill--solid">{{ t(ui.fSubmit) }}</button>
+      <a class="pill" href="G-SAG_Membership_Form.pdf" target="_blank" rel="noopener">
+        {{ t(ui.form) }} <span class="visually-hidden">({{ t(ui.newTab) }})</span>
+      </a>
+    </div>
+  </form>
+}

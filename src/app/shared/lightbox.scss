@@ -1,0 +1,106 @@
+@use 'mixins' as *;
+
+.wall {
+  columns: 16rem;
+  column-gap: 1.5rem;
+
+  li {
+    break-inside: avoid;
+    margin-bottom: 1.5rem;
+    rotate: var(--tilt);
+  }
+}
+
+.print {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.6rem 1.8rem;
+  border: 0;
+  border-radius: 3px;
+  background: #fffdf7;
+  box-shadow: var(--shadow-md);
+  cursor: zoom-in;
+
+  // Brass drawing pin.
+  &::before {
+    content: '';
+    position: absolute;
+    top: -0.35rem;
+    left: 50%;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffe9a8, #b47e12 70%);
+    box-shadow: 0 2px 3px rgb(0 0 0 / 35%);
+    translate: -50% 0;
+    z-index: 1;
+  }
+
+  app-picture {
+    --fit: contain;
+  }
+}
+
+.print__zoom {
+  position: absolute;
+  inset: auto 0 0.3rem;
+  color: #574f40;
+  font-family: var(--font-hand);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@include motion-ok {
+  .wall li {
+    transition:
+      rotate var(--dur-base) var(--ease-out),
+      translate var(--dur-base) var(--ease-out);
+  }
+
+  .wall li:hover,
+  .wall li:focus-within {
+    rotate: 0deg;
+    translate: 0 -4px;
+  }
+}
+
+.viewer {
+  width: min(92vw, 62rem);
+  max-height: 92vh;
+  padding: 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-l);
+  background: var(--paper-raised);
+  color: var(--ink);
+
+  &::backdrop {
+    background: rgb(8 16 13 / 82%);
+    backdrop-filter: blur(4px);
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  app-picture {
+    --fit: contain;
+    height: min(68vh, 40rem);
+  }
+
+  figcaption {
+    padding: 0.6rem 0.2rem;
+    font-size: var(--step--1);
+
+    span {
+      color: var(--ink-muted);
+    }
+  }
+}
+
+.viewer__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}

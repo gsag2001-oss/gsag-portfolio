@@ -1,0 +1,60 @@
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="intro">
+      <p class="kicker">{{ t(school.groupName) }} · {{ school.brand }}</p>
+      <h1 id="hero-title">{{ t(ui.heroTitle) }}</h1>
+      <p class="line">{{ t(ui.heroLine) }}</p>
+      <p class="place">{{ t(school.name) }}, {{ t(school.place) }}</p>
+      <div class="cta">
+        <button type="button" class="pill pill--solid" (click)="bell.ring(); tour.start()">
+          🔔 {{ t(ui.begin) }}
+        </button>
+        <a class="pill" routerLink="/" fragment="join">{{ t(ui.join) }}</a>
+        <a class="text-link" href="G-SAG_Membership_Form.pdf" target="_blank" rel="noopener">
+          {{ t(ui.form) }} <span class="visually-hidden">({{ t(ui.newTab) }})</span>
+        </a>
+      </div>
+    </div>
+
+    <figure class="lens" [style.--lens.%]="lens()">
+      <div class="lens__frame">
+        <app-picture [photo]="photo" [eager]="true" sizes="(min-width: 60rem) 44rem, 100vw" />
+        <app-picture
+          class="lens__top"
+          [photo]="painting"
+          [eager]="true"
+          sizes="(min-width: 60rem) 44rem, 100vw"
+        />
+        <span class="lens__seam" aria-hidden="true"></span>
+        <div class="leaves" aria-hidden="true">
+          @for (x of leaves; track x; let i = $index) {
+            <span [style.left.%]="x" [style.animation-delay.s]="i * 1.7"></span>
+          }
+        </div>
+        <input
+          #range
+          type="range"
+          min="0"
+          max="100"
+          [value]="lens()"
+          [attr.aria-label]="t(ui.lens)"
+          (input)="lens.set(+range.value)"
+        />
+      </div>
+      <figcaption>
+        <span>← {{ t(ui.painted) }}</span>
+        <small>{{ t(ui.paintingCredit) }}</small>
+        <span>{{ t(ui.photographed) }} →</span>
+      </figcaption>
+    </figure>
+
+    <dl class="stats">
+      @for (item of highlights; track item.value + item.label.en) {
+        <div>
+          <dt>{{ t(item.label) }}</dt>
+          <dd>{{ item.value }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>

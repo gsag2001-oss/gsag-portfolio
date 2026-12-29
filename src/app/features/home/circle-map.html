@@ -1,0 +1,86 @@
+<section class="section" id="people" aria-labelledby="people-title">
+  <div class="container">
+    <app-section-head id="people" />
+
+    <figure class="map" appReveal>
+      <figcaption>
+        <strong>{{ t(ui.circle) }}</strong>
+        <small>{{ t(ui.circleHint) }}</small>
+      </figcaption>
+      <div class="map__canvas">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          @for (edge of edges; track edge.a.id + edge.b.id) {
+            <line
+              [attr.x1]="edge.a.x"
+              [attr.y1]="edge.a.y"
+              [attr.x2]="edge.b.x"
+              [attr.y2]="edge.b.y"
+              [class.is-lit]="edge.a.id === active().id || edge.b.id === active().id"
+              vector-effect="non-scaling-stroke"
+            />
+          }
+        </svg>
+        <div role="toolbar" [attr.aria-label]="t(ui.circle)">
+          @for (node of nodes; track node.id) {
+            <button
+              #node
+              type="button"
+              class="node"
+              [style.left.%]="node.x"
+              [style.top.%]="node.y"
+              [class.is-linked]="linkedIds().has(node.id)"
+              [attr.aria-pressed]="active().id === node.id"
+              [tabIndex]="active().id === node.id ? 0 : -1"
+              (click)="select(node.id)"
+              (keydown)="onKeydown($event)"
+            >
+              {{ t(node.label) }}
+            </button>
+          }
+        </div>
+      </div>
+      <div class="map__detail" aria-live="polite">
+        <p class="map__name">{{ t(active().label) }}</p>
+        <p>{{ t(active().detail) }}</p>
+        <p class="map__links">
+          {{ t(ui.connects) }}:
+          @for (other of linked(); track other.id; let last = $last) {
+            {{ t(other.label) }}{{ last ? '' : ', ' }}
+          }
+        </p>
+        <a class="text-link" [routerLink]="['/stories', active().story]">{{ t(ui.readStory) }} →</a>
+      </div>
+    </figure>
+
+    <div class="register" appReveal>
+      <table>
+        <caption>
+          {{
+            t(ui.register)
+          }}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">{{ t(ui.name) }}</th>
+            <th scope="col">{{ t(ui.role) }}</th>
+            <th scope="col">{{ t(ui.present) }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (person of roll; track person.name.en; let i = $index) {
+            <tr>
+              <td>{{ i + 1 }}</td>
+              <th scope="row">{{ t(person.name) }}</th>
+              <td>{{ t(person.role) }}</td>
+              <td class="tick">
+                <span aria-hidden="true">✓</span
+                ><span class="visually-hidden">{{ t(ui.present) }}</span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

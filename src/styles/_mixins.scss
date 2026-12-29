@@ -1,0 +1,83 @@
+// Shared breakpoints and helpers for component styles: `@use 'mixins' as *;`
+
+$bp-sm: 600px;
+$bp-md: 900px;
+$bp-lg: 1200px;
+
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin down($bp) {
+  @media (max-width: ($bp - 0.02px)) {
+    @content;
+  }
+}
+
+@mixin motion-ok {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+// Hover effects only on devices that can truly hover (touch keeps :hover stuck).
+@mixin hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+// A light that follows the pointer: bright along the card's edge, faint across
+// its face, beneath the content. `PointerGlow` finds cards by the `--glow-card`
+// marker and sets --mx/--my; without a mouse (or before it loads) nothing shows.
+@mixin spotlight {
+  --glow-card: 1;
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    padding: 1px;
+    border-radius: inherit;
+    background: radial-gradient(
+      20rem circle at var(--mx, 50%) var(--my, 0%),
+      var(--spot-edge),
+      transparent 70%
+    );
+    // The face layer is mostly excluded, leaving the edge at full strength
+    // and about a seventh of the light across the face.
+    -webkit-mask:
+      linear-gradient(rgb(0 0 0 / 86%) 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 400ms var(--ease-out);
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    &:hover::before {
+      opacity: 1;
+    }
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

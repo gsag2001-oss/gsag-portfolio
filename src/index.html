@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ml">
+  <head>
+    <meta charset="utf-8" />
+    <title>G-SAG — Gokhale School Alumni Group, Kalladathur</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="ഗോഖലെ സ്കൂൾ അലുമിനി ഗ്രൂപ്പ് (ജി-സാഗ്), കല്ലടത്തൂർ." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#faf6ec" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var theme = 'light';
+        var lang = null;
+        try {
+          if (localStorage.getItem('gsag-theme') === 'dark') theme = 'dark';
+          lang = localStorage.getItem('gsag-lang');
+        } catch (e) {}
+        root.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#10221d');
+        }
+        var asked = /[?&]lang=(en|ml)/.exec(location.search);
+        if ((asked ? asked[1] : lang) === 'en') root.classList.add('lang-pending');
+      })();
+      // Close the native mobile menu on a link tap, even before the app hydrates.
+      document.addEventListener('click', function (event) {
+        var link = event.target.closest && event.target.closest('#mobile-menu a');
+        var menu = link && document.getElementById('mobile-menu');
+        if (menu && menu.hidePopover && menu.matches(':popover-open')) menu.hidePopover();
+      });
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

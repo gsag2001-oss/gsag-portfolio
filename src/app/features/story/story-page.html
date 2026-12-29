@@ -1,0 +1,76 @@
+<article [style.--story]="story().accent">
+  <header class="hero container">
+    <div class="hero__text">
+      <a class="text-link" routerLink="/" fragment="stories">← {{ t(ui.breadcrumb) }}</a>
+      <p class="when">{{ t(story().when) }}</p>
+      <h1>{{ t(story().title) }}</h1>
+      <p class="tagline">{{ t(story().tagline) }}</p>
+      <app-share-button [url]="url()" [title]="t(story().title)" />
+    </div>
+    <app-picture
+      class="hero__cover"
+      [style.view-transition-name]="'cover-' + story().slug"
+      [photo]="story().cover"
+      [eager]="true"
+    />
+  </header>
+
+  <div class="body container">
+    <nav class="toc" [attr.aria-label]="t(ui.onThisPage)">
+      <p>{{ t(ui.onThisPage) }}</p>
+      <ul role="list">
+        @for (item of toc(); track item.id) {
+          <li>
+            <a
+              routerLink="."
+              [fragment]="item.id"
+              [class.is-active]="active() === item.id"
+              [attr.aria-current]="active() === item.id ? 'location' : null"
+              >{{ t(item.title) }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="content">
+      @for (block of story().blocks; track block.id) {
+        <section [id]="block.id" data-toc appReveal>
+          <h2>{{ t(block.title) }}</h2>
+          @for (paragraph of block.paragraphs; track $index) {
+            <p>{{ t(paragraph) }}</p>
+          }
+          @if (block.points) {
+            <ul class="points">
+              @for (point of block.points; track $index) {
+                <li>{{ t(point) }}</li>
+              }
+            </ul>
+          }
+        </section>
+      }
+
+      @if (story().figure; as figure) {
+        <app-story-figure [figure]="figure" />
+      }
+
+      @if (story().slug === 'memory-film') {
+        <video controls preload="none" playsinline poster="media/film-poster.webp">
+          <source src="media/memory-film.mp4" type="video/mp4" />
+        </video>
+      }
+
+      @if (story().gallery.length) {
+        <section id="pictures" data-toc>
+          <h2>{{ t(ui.pictures) }}</h2>
+          <app-photo-wall [photos]="story().gallery" />
+        </section>
+      }
+
+      <a class="next" [routerLink]="['/stories', next().slug]">
+        <small>{{ t(ui.nextStory) }}</small>
+        <strong>{{ t(next().title) }}</strong>
+      </a>
+    </div>
+  </div>
+</article>

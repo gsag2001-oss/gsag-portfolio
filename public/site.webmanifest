@@ -1,0 +1,9 @@
+{
+  "name": "G-SAG — Gokhale School Alumni Group",
+  "short_name": "G-SAG",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf6ec",
+  "theme_color": "#14276e",
+  "icons": [{ "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }]
+}

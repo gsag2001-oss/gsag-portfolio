@@ -1,0 +1,81 @@
+<section class="section" id="stories" aria-labelledby="stories-title">
+  <div class="container">
+    <app-section-head id="stories" />
+
+    <div class="explorer" role="search">
+      <label class="search">
+        <span class="visually-hidden">{{ t(ui.search) }}</span>
+        <input type="search" [formControl]="search" [placeholder]="t(ui.searchHint)" />
+      </label>
+      <div class="facets" role="group" [attr.aria-label]="t(ui.filterBy)">
+        <button
+          type="button"
+          class="pill pill--sm"
+          [attr.aria-pressed]="facet() === null"
+          (click)="facet.set(null)"
+        >
+          {{ t(ui.all) }}
+        </button>
+        @for (f of facets; track f) {
+          <button
+            type="button"
+            class="pill pill--sm"
+            [attr.aria-pressed]="facet() === f"
+            (click)="facet.set(facet() === f ? null : f)"
+          >
+            {{ t(facetNames[f]) }}
+          </button>
+        }
+      </div>
+    </div>
+    <p class="count" role="status">{{ t(ui.showing) }} {{ results().length }} / {{ total }}</p>
+
+    <ol class="grid" role="list">
+      @for (story of results(); track story.slug) {
+        <li class="card" [style.--story]="story.accent">
+          <app-picture
+            class="card__cover"
+            [style.view-transition-name]="'cover-' + story.slug"
+            [photo]="story.cover"
+            [decorative]="true"
+            sizes="(min-width: 60rem) 24rem, 100vw"
+          />
+          <div class="card__body">
+            <p class="card__when">{{ t(story.when) }}</p>
+            <h3>{{ t(story.title) }}</h3>
+            <p>{{ t(story.tagline) }}</p>
+            <div
+              class="card__more"
+              [id]="'more-' + story.slug"
+              [hidden]="!unfolded().has(story.slug)"
+            >
+              <p>{{ t(story.blocks[0].paragraphs[0]) }}</p>
+            </div>
+            <div class="card__actions">
+              <button
+                type="button"
+                class="pill pill--sm"
+                [attr.aria-expanded]="unfolded().has(story.slug)"
+                [attr.aria-controls]="'more-' + story.slug"
+                [attr.aria-label]="(unfolded().has(story.slug) ? '−' : '+') + ' ' + t(story.title)"
+                (click)="toggleFold(story.slug)"
+              >
+                {{ unfolded().has(story.slug) ? '−' : '+' }}
+              </button>
+              <a class="text-link" [routerLink]="['/stories', story.slug]">
+                {{ t(ui.readStory) }} <span aria-hidden="true">→</span>
+                <span class="visually-hidden">: {{ t(story.title) }}</span>
+              </a>
+            </div>
+          </div>
+        </li>
+      }
+    </ol>
+    @if (!results().length) {
+      <div class="empty">
+        <p>{{ t(ui.noMatch) }}</p>
+        <button type="button" class="pill pill--sm" (click)="reset()">{{ t(ui.clear) }}</button>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,59 @@
+name: Deploy to GitHub Pages
+
+# Opt-in: set the repository variable DEPLOY_TO_PAGES=true
+# (Settings → Secrets and variables → Actions → Variables) and choose
+# "GitHub Actions" as the Pages source (Settings → Pages).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: vars.DEPLOY_TO_PAGES == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      # Project sites live under /<repo>/; a custom domain serves from /.
+      - name: Build
+        env:
+          SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.base_url }}
+          BASE_HREF: ${{ steps.pages.outputs.base_path }}/
+        run: |
+          npx ng build --base-href "${BASE_HREF}"
+          node scripts/postbuild.mjs
+          touch dist/gsag-portfolio/browser/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/gsag-portfolio/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

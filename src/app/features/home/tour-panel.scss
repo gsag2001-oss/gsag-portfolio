@@ -1,0 +1,249 @@
+@use 'mixins' as *;
+
+.tour {
+  position: fixed;
+  right: var(--gutter);
+  bottom: 1rem;
+  left: var(--gutter);
+  z-index: 60;
+  display: grid;
+  gap: 0.85rem;
+  max-height: min(70dvh, 34rem);
+  padding: 1.1rem 1.15rem 1rem;
+  overflow-y: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-l);
+  background: color-mix(in srgb, var(--paper-raised) 94%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-md);
+
+  @include up($bp-md) {
+    left: auto;
+    bottom: 1.5rem;
+    width: 24rem;
+  }
+
+  @include motion-ok {
+    animation: enter var(--dur-slow) var(--ease-out) both;
+  }
+}
+
+.tour__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tour__kicker {
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-m);
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+
+  @include hover {
+    color: var(--ink);
+    border-color: var(--ink-muted);
+  }
+}
+
+.progress {
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+
+.progress__bar {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width var(--dur-slow) var(--ease-out);
+}
+
+.tour__title {
+  font-size: var(--step-1);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
+
+.tour__text {
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  line-height: 1.6;
+}
+
+.voice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+// The sentence being read aloud.
+.tour__sentence {
+  border-radius: 3px;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+
+  &.is-reading {
+    background: var(--accent-soft);
+    color: var(--ink);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+}
+
+.voice-options {
+  margin-top: -0.35rem;
+  color: var(--ink-muted);
+  font-size: var(--step--2);
+
+  summary {
+    width: max-content;
+    padding: 0.2rem 0;
+    cursor: pointer;
+
+    @include hover {
+      color: var(--ink);
+    }
+  }
+}
+
+.voice-options__body {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.voice-options__field {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-soft);
+}
+
+.voice-options__select {
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--step--1);
+}
+
+.voice-options__note {
+  line-height: 1.5;
+}
+
+// On small screens the stops collapse to one row of numbers, keeping the sheet
+// short; the titles stay in each button's accessible name.
+.stops ol {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.3rem;
+  margin: 0;
+
+  @include up($bp-sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.stop {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: var(--step--2);
+  text-align: left;
+  cursor: pointer;
+
+  @include hover {
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+
+  &.is-done {
+    color: var(--ink-soft);
+  }
+
+  &[aria-current='step'] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+
+.stop__num {
+  font-weight: 700;
+}
+
+.stop {
+  @include down($bp-sm) {
+    position: relative;
+    justify-content: center;
+  }
+}
+
+.stop__label {
+  @include down($bp-sm) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.tour__nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tour__keys {
+  color: var(--ink-muted);
+  font-size: var(--step--2);
+
+  @media (hover: none) {
+    display: none;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

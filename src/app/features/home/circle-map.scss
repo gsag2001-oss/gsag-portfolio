@@ -1,0 +1,155 @@
+@use 'mixins' as *;
+
+.map {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0 0 3rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--paper-raised);
+
+  @include up($bp-md) {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  figcaption {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+
+    small {
+      color: var(--ink-muted);
+    }
+  }
+}
+
+.map__canvas {
+  position: relative;
+  height: 24rem;
+  // Keep edge nodes inside the card.
+  margin-inline: 2.5rem;
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  line {
+    stroke: var(--line-strong);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 6;
+
+    &.is-lit {
+      stroke: var(--accent-2);
+      stroke-width: 2.5;
+    }
+  }
+}
+
+@include motion-ok {
+  .map__canvas line.is-lit {
+    animation: march 900ms linear infinite;
+  }
+}
+
+@keyframes march {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+.node {
+  position: absolute;
+  min-width: 5.5rem;
+  max-width: 8rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.6rem;
+  translate: -50% -50%;
+  border: 2px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--step--1);
+  font-weight: 650;
+  cursor: pointer;
+
+  &.is-linked {
+    border-color: var(--accent-2);
+  }
+
+  &[aria-pressed='true'] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+.map__detail {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0.6rem;
+}
+
+.map__name {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+}
+
+.map__links {
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+}
+
+.register {
+  padding: clamp(0.75rem, 3vw, 2rem);
+  border-radius: var(--radius-l);
+  background: #fdfaf0;
+  color: #262a3b;
+  box-shadow: var(--shadow-md);
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--step--1);
+  }
+
+  caption {
+    padding-bottom: 0.75rem;
+    font-family: var(--font-hand);
+    font-size: var(--step-2);
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: 0.5rem 0.4rem;
+    border-bottom: 1px solid rgb(40 70 160 / 25%);
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  thead th {
+    border-bottom: 2px solid #b4492a;
+  }
+}
+
+.tick {
+  color: #1f3fbf;
+  font-size: 1.2rem;
+}
+
+// Keep the roll number and the tick on one line on narrow screens.
+td:first-child,
+td.tick,
+thead th:last-child {
+  width: 1%;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}

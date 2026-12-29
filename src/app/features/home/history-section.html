@@ -1,0 +1,71 @@
+<section class="section" id="history" aria-labelledby="history-title">
+  <div class="container">
+    <app-section-head id="history" />
+
+    <div class="ruler" appReveal>
+      <!-- Decorative century line; the buttons below carry the information. -->
+      <div class="ruler__line" aria-hidden="true">
+        @for (m of milestones; track m.year) {
+          <span class="ruler__dot" [style.left.%]="position(m.year)"></span>
+        }
+        <span class="ruler__you" [style.left.%]="position(year())">▲</span>
+      </div>
+      <ol class="years" role="list">
+        @for (m of milestones; track m.year; let i = $index) {
+          <li>
+            <button type="button" [attr.aria-pressed]="selected() === i" (click)="selected.set(i)">
+              <strong>{{ m.year }}</strong>
+              <span>{{ t(m.title) }}</span>
+            </button>
+          </li>
+        }
+      </ol>
+      <div class="detail" aria-live="polite">
+        <p>
+          <strong>{{ milestone().year }} · {{ t(milestone().title) }}</strong>
+        </p>
+        <p>{{ t(milestone().detail) }}</p>
+        @if (milestone().story; as slug) {
+          <a class="text-link" [routerLink]="['/stories', slug]">{{ t(ui.readStory) }} →</a>
+        }
+      </div>
+    </div>
+
+    <div class="batch" appReveal>
+      <div>
+        <h3>{{ t(ui.yourBatch) }}</h3>
+        <label for="batch-year">{{ t(ui.passYear) }}</label>
+        <output for="batch-year">{{ year() }}</output>
+        <input
+          #slider
+          id="batch-year"
+          type="range"
+          [min]="first + 10"
+          [max]="now"
+          [value]="year()"
+          (input)="year.set(+slider.value)"
+        />
+      </div>
+      <dl aria-live="polite">
+        <div>
+          <dt>{{ t(ui.batchAge) }}</dt>
+          <dd>{{ facts().schoolAge }} {{ t(ui.years) }}</dd>
+        </div>
+        <div>
+          <dt>{{ t(ui.batchSince) }}</dt>
+          <dd>{{ facts().since }}</dd>
+        </div>
+        <div>
+          <dt>{{ t(ui.batchNext) }}</dt>
+          <dd>
+            @if (facts().next; as next) {
+              {{ next.year }} · {{ t(next.title) }}
+            } @else {
+              {{ t(ui.none) }}
+            }
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
