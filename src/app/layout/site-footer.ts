@@ -39,49 +39,48 @@ import { absoluteUrl } from '../core/seo.service';
             <a routerLink="/" fragment="top">{{ t(ui.backTop) }} ↑</a>
           </div>
         </div>
-        <p class="note">{{ t(ui.footerLine) }}</p>
-        <!-- The site's maker, not a G-SAG contact. -->
-        <div class="credit">
-          <p class="credit__band">{{ t(ui.createdBy) }}</p>
-          <div class="credit__body">
-            <img src="img/mr-logo.svg" alt="" width="80" height="80" loading="lazy" />
-            <dl>
-              <dt>{{ t(ui.name) }}</dt>
-              <dd class="credit__name">{{ t(ui.creatorName) }}</dd>
-              <dt>{{ t(ui.role) }}</dt>
-              <dd>{{ t(ui.creatorRole) }}</dd>
-              <dt>{{ t(ui.creatorPlaceLabel) }}</dt>
-              <dd>{{ t(ui.creatorPlace) }}</dd>
-            </dl>
+        <div class="bottom">
+          <p class="note">{{ t(ui.footerLine) }}</p>
+          <!-- The site's maker, not a G-SAG contact. -->
+          <div class="credit">
+            <img src="img/mr-logo.svg" alt="" width="36" height="36" loading="lazy" />
+            <p>
+              <span
+                >{{ t(ui.createdBy) }} <strong>{{ t(ui.creatorName) }}</strong></span
+              >
+              <a href="mailto:mohamedrahul56@gmail.com">mohamedrahul56&#64;gmail.com</a>
+            </p>
+            <ul role="list">
+              <li>
+                <a
+                  href="https://mohamed-rahul-portfolio.vercel.app"
+                  aria-label="Portfolio"
+                  title="Portfolio"
+                  rel="noopener"
+                  target="_blank"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://linkedin.com/in/mohamed-rahul"
+                  aria-label="LinkedIn"
+                  title="LinkedIn"
+                  rel="noopener"
+                  target="_blank"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 10v9M5 5.500v.1M11 19v-9M11 14c0-5 8-5 8 0v5" />
+                  </svg>
+                </a>
+              </li>
+            </ul>
           </div>
-          <ul class="credit__links" role="list">
-            <li>
-              <a href="https://mohamed-rahul-portfolio.vercel.app" rel="noopener" target="_blank">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18"
-                  />
-                </svg>
-                Portfolio
-              </a>
-            </li>
-            <li>
-              <a href="https://linkedin.com/in/mohamed-rahul" rel="noopener" target="_blank">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 10v9M5 5.500v.1M11 19v-9M11 14c0-5 8-5 8 0v5" />
-                </svg>
-                LinkedIn
-              </a>
-            </li>
-            <li>
-              <a href="mailto:mohamedrahul56@gmail.com">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3 6h18v12H3ZM3.500 6.500 12 13l8.500-6.500" />
-                </svg>
-                mohamedrahul56&#64;gmail.com
-              </a>
-            </li>
-          </ul>
         </div>
       </div>
     </footer>
@@ -144,149 +143,83 @@ import { absoluteUrl } from '../core/seo.service';
       --line-strong: rgb(238 240 255 / 45%);
     }
 
-    .note {
-      margin-top: 2rem;
-      opacity: 0.8;
-      font-size: var(--step--1);
-    }
-
-    // A school identity card, on the same cream paper as the attendance register.
-    .credit {
-      position: relative;
-      max-width: 27rem;
-      margin-top: 2.25rem;
-      border-radius: var(--radius-l);
-      background: #fdfaf0;
-      color: #262a3b;
-      box-shadow: 0 18px 34px -18px rgb(0 0 0 / 70%);
-      font-size: var(--step--1);
-      rotate: -0.6deg;
-
-      // Brass drawing pin, as on the photo wall.
-      &::before {
-        content: '';
-        position: absolute;
-        top: -0.45rem;
-        left: 50%;
-        width: 0.95rem;
-        height: 0.95rem;
-        border-radius: 50%;
-        background: radial-gradient(circle at 35% 30%, #ffe9a8, #b47e12 70%);
-        box-shadow: 0 2px 3px rgb(0 0 0 / 40%);
-        translate: -50% 0;
-      }
-    }
-
-    .credit__band {
-      padding: 0.8rem 1.1rem 0.6rem;
-      border-bottom: 3px solid #b4492a;
-      border-radius: var(--radius-l) var(--radius-l) 0 0;
-      background: #1f3fbf;
-      color: #fff;
-      font-weight: 650;
-      text-align: center;
-    }
-
-    .credit__body {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      padding: 1.1rem;
-
-      // The monogram sits where the ID photo would.
-      img {
-        flex: none;
-        width: 5rem;
-        height: 5rem;
-      }
-
-      dl {
-        flex: 1;
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
-        align-items: end;
-        column-gap: 0.75rem;
-        margin: 0;
-      }
-
-      dt,
-      dd {
-        min-height: 2rem;
-        margin: 0;
-        padding-block: 0.25rem;
-        border-bottom: 1px solid rgb(40 70 160 / 22%);
-        align-self: stretch;
-      }
-
-      dt {
-        color: #5d5646;
-        font-size: 0.75rem;
-        line-height: 2;
-      }
-
-      dd {
-        font-family: var(--font-hand);
-        overflow-wrap: anywhere;
-      }
-    }
-
-    .credit__name {
-      color: #1f3fbf;
-      font-size: var(--step-1);
-      font-weight: 700;
-    }
-
-    .credit ul.credit__links {
+    .bottom {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.5rem;
-      columns: auto;
-      padding: 0 1.1rem 1.1rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgb(238 240 255 / 20%);
+      font-size: 0.82rem;
+    }
 
-      a {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
-        min-height: 2.75rem;
-        padding: 0 0.95rem;
-        border: 1px solid #c4b89b;
-        border-radius: 999px;
-        color: #1f3fbf;
-        font-weight: 600;
-        text-decoration: none;
+    .note {
+      opacity: 0.8;
+    }
+
+    .credit {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+
+      img {
+        width: 2.25rem;
+        height: 2.25rem;
+      }
+
+      p {
+        display: grid;
+        line-height: 1.45;
+      }
+
+      span {
+        opacity: 0.85;
+      }
+
+      p a {
+        padding: 0;
+        opacity: 0.75;
         overflow-wrap: anywhere;
-        transition:
-          background-color var(--dur-fast) var(--ease-out),
-          border-color var(--dur-fast) var(--ease-out);
+      }
+
+      ul {
+        display: flex;
+        gap: 0.4rem;
+        columns: auto;
+      }
+
+      li a {
+        display: grid;
+        place-items: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        padding: 0;
+        border: 1px solid rgb(238 240 255 / 28%);
+        border-radius: 50%;
+
+        @media (pointer: coarse) {
+          width: 2.75rem;
+          height: 2.75rem;
+        }
 
         &:hover,
         &:focus-visible {
-          border-color: #1f3fbf;
-          background: #e5eafc;
+          border-color: #ffd778;
+          color: #ffd778;
         }
       }
 
       svg {
-        flex: none;
-        width: 1.1rem;
-        height: 1.1rem;
+        width: 1.05rem;
+        height: 1.05rem;
         fill: none;
         stroke: currentcolor;
         stroke-width: 1.8;
         stroke-linecap: round;
         stroke-linejoin: round;
-      }
-    }
-
-    @include motion-ok {
-      .credit {
-        transition: rotate var(--dur-base) var(--ease-out);
-
-        &:hover,
-        &:focus-within {
-          rotate: 0deg;
-        }
       }
     }
   `,
